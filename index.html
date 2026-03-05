@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#FF6B9D">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Kira Bira ✨</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="logo-container">
+                <h1 class="game-logo">Kira<span class="logo-accent">Bira</span></h1>
+                <div class="logo-sparkles">✨🌟✨</div>
+            </div>
+            <p class="tagline">Design • Dress Up • Play!</p>
+            <button id="btn-play" class="btn-primary btn-bounce">
+                <span>Play!</span>
+            </button>
+        </div>
+        <div class="splash-decorations">
+            <div class="floating-star" style="--delay: 0s; --x: 10%; --y: 20%">⭐</div>
+            <div class="floating-star" style="--delay: 0.5s; --x: 85%; --y: 15%">🌸</div>
+            <div class="floating-star" style="--delay: 1s; --x: 20%; --y: 75%">💖</div>
+            <div class="floating-star" style="--delay: 1.5s; --x: 75%; --y: 80%">✨</div>
+            <div class="floating-star" style="--delay: 2s; --x: 50%; --y: 10%">🦋</div>
+        </div>
+    </div>
+
+    <!-- Main Game Screen -->
+    <div id="game-screen" class="screen">
+        <!-- Top Bar -->
+        <div id="top-bar">
+            <button id="btn-menu" class="btn-icon" aria-label="Menu">☰</button>
+            <div id="room-name">Bedroom</div>
+            <div id="top-actions">
+                <button id="btn-screenshot" class="btn-icon" aria-label="Screenshot">📸</button>
+                <button id="btn-save" class="btn-icon" aria-label="Save">💾</button>
+            </div>
+        </div>
+
+        <!-- Game Canvas Area -->
+        <div id="game-area">
+            <!-- Room Background -->
+            <div id="room-bg"></div>
+            
+            <!-- Character Container -->
+            <div id="character-container">
+                <svg id="character-svg" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Character will be rendered here -->
+                </svg>
+            </div>
+
+            <!-- Draggable Items Layer -->
+            <div id="items-layer"></div>
+
+            <!-- Room Objects -->
+            <div id="room-objects"></div>
+        </div>
+
+        <!-- Bottom Panel: Wardrobe / AI Designer -->
+        <div id="bottom-panel">
+            <!-- Panel Tabs -->
+            <div id="panel-tabs">
+                <button class="panel-tab active" data-panel="wardrobe">
+                    <span class="tab-icon">👗</span>
+                    <span class="tab-label">Wardrobe</span>
+                </button>
+                <button class="panel-tab" data-panel="designer">
+                    <span class="tab-icon">🎨</span>
+                    <span class="tab-label">Designer</span>
+                </button>
+                <button class="panel-tab" data-panel="rooms">
+                    <span class="tab-icon">🏠</span>
+                    <span class="tab-label">Rooms</span>
+                </button>
+                <button class="panel-tab" data-panel="characters">
+                    <span class="tab-icon">👤</span>
+                    <span class="tab-label">Characters</span>
+                </button>
+            </div>
+
+            <!-- Panel Content -->
+            <div id="panel-content">
+                <!-- Wardrobe Panel -->
+                <div id="wardrobe-panel" class="panel-section active">
+                    <div id="wardrobe-categories">
+                        <button class="cat-btn active" data-category="tops">👕 Tops</button>
+                        <button class="cat-btn" data-category="bottoms">👖 Bottoms</button>
+                        <button class="cat-btn" data-category="dresses">👗 Dresses</button>
+                        <button class="cat-btn" data-category="shoes">👟 Shoes</button>
+                        <button class="cat-btn" data-category="accessories">🎀 Accessories</button>
+                        <button class="cat-btn" data-category="hair">💇 Hair</button>
+                    </div>
+                    <div id="wardrobe-items" class="items-grid">
+                        <!-- Items populated by JS -->
+                    </div>
+                </div>
+
+                <!-- AI Designer Panel -->
+                <div id="designer-panel" class="panel-section">
+                    <div id="designer-toolbar">
+                        <div class="designer-section">
+                            <label>Selected Item</label>
+                            <div id="selected-item-preview">
+                                <span class="placeholder">Tap an item to customize</span>
+                            </div>
+                        </div>
+                        <div class="designer-section">
+                            <label>Recolor</label>
+                            <div id="color-palette" class="color-grid">
+                                <!-- Colors populated by JS -->
+                            </div>
+                        </div>
+                        <div class="designer-section">
+                            <label>Patterns</label>
+                            <div id="pattern-options" class="pattern-grid">
+                                <!-- Patterns populated by JS -->
+                            </div>
+                        </div>
+                        <div class="designer-section">
+                            <label>Effects</label>
+                            <div id="effect-options" class="effect-grid">
+                                <button class="effect-btn" data-effect="sparkle">✨ Sparkle</button>
+                                <button class="effect-btn" data-effect="glow">💫 Glow</button>
+                                <button class="effect-btn" data-effect="rainbow">🌈 Rainbow</button>
+                                <button class="effect-btn" data-effect="galaxy">🌌 Galaxy</button>
+                            </div>
+                        </div>
+                        <div class="designer-section">
+                            <label>🪄 Magic Wand (AI)</label>
+                            <div id="ai-prompt-area">
+                                <input type="text" id="ai-prompt" placeholder="Describe your design... e.g. 'sparkly blue with stars'">
+                                <button id="btn-ai-generate" class="btn-magic">🪄 Create!</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rooms Panel -->
+                <div id="rooms-panel" class="panel-section">
+                    <div id="rooms-grid" class="items-grid">
+                        <!-- Rooms populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Characters Panel -->
+                <div id="characters-panel" class="panel-section">
+                    <div id="characters-grid" class="items-grid">
+                        <!-- Characters populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drag Handle for Panel -->
+        <div id="panel-drag-handle">
+            <div class="handle-bar"></div>
+        </div>
+    </div>
+
+    <!-- Side Menu -->
+    <div id="side-menu" class="hidden">
+        <div class="menu-overlay"></div>
+        <div class="menu-content">
+            <button id="btn-close-menu" class="btn-icon">✕</button>
+            <h2>Kira<span class="logo-accent">Bira</span></h2>
+            <nav>
+                <button class="menu-item" data-action="new">🆕 New Outfit</button>
+                <button class="menu-item" data-action="saved">💾 Saved Outfits</button>
+                <button class="menu-item" data-action="gallery">🖼️ Gallery</button>
+                <button class="menu-item" data-action="settings">⚙️ Settings</button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/assets.js"></script>
+    <script src="js/character.js"></script>
+    <script src="js/drag.js"></script>
+    <script src="js/ai-designer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
