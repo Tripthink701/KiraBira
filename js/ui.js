@@ -22,7 +22,7 @@ class UIController {
         this._bindPanelDrag();
         this._populateColors();
         this._populatePatterns();
-        this._populateRooms();
+        this._populateScenes();
         this._populateCharacters();
 
         // Initial wardrobe load
@@ -281,28 +281,30 @@ class UIController {
         }, 600);
     }
 
-    // === ROOMS ===
-    _populateRooms() {
+    // === SCENES (replacing old Rooms) ===
+    _populateScenes() {
         const grid = document.getElementById('rooms-grid');
         if (!grid) return;
         grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(130px, 1fr))';
 
-        AssetLibrary.rooms.forEach(room => {
+        SceneManager.getAllScenes().forEach(scene => {
             const card = document.createElement('div');
             card.className = 'room-card';
-            if (room.id === this.game.currentRoom) {
+            if (scene.id === this.game.currentScene) {
                 card.classList.add('active');
             }
 
+            const bgCSS = SceneManager.getSceneThumbnailCSS(scene.id);
+
             card.innerHTML = `
-                <div class="room-preview ${room.cssClass}" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
-                    <span style="font-size: 36px;">${room.icon}</span>
+                <div class="room-preview" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${bgCSS};">
+                    <span style="font-size: 36px;">${scene.icon}</span>
                 </div>
-                <div class="room-label">${room.name}</div>
+                <div class="room-label">${scene.name}</div>
             `;
 
             card.addEventListener('click', () => {
-                this.game.switchRoom(room.id);
+                this.game.switchScene(scene.id);
                 document.querySelectorAll('.room-card').forEach(c => c.classList.remove('active'));
                 card.classList.add('active');
             });
@@ -316,6 +318,7 @@ class UIController {
         const grid = document.getElementById('characters-grid');
         if (!grid) return;
         grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(90px, 1fr))';
+        grid.innerHTML = '';
 
         this.game.characterManager.getAll().forEach(char => {
             const card = document.createElement('div');
@@ -336,10 +339,16 @@ class UIController {
 
             card.addEventListener('click', () => {
                 this.game.characterManager.setActive(char.id);
-                this.game.renderCharacter();
+                // Ensure character is in scene
+                char.inScene = true;
+                this.game.renderAllCharacters();
                 this.showWardrobe(this.currentCategory);
                 document.querySelectorAll('.char-card').forEach(c => c.classList.remove('active'));
                 card.classList.add('active');
+                // Update scene selections
+                document.querySelectorAll('.scene-character').forEach(el => {
+                    el.classList.toggle('selected', el.dataset.charId === char.id);
+                });
                 this.game.showToast(`Playing as ${char.name}! 🌟`);
             });
 

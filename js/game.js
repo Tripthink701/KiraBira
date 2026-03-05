@@ -1,6 +1,7 @@
 /* ============================================
    KIRA BIRA - Main Game Engine
-   Initializes all systems, manages game state
+   Toca Boca-style: rich scenes, multi-character,
+   free movement, clothing snap
    ============================================ */
 
 class Game {
@@ -8,8 +9,8 @@ class Game {
         this.characterManager = new CharacterManager();
         this.aiDesigner = new AIDesigner();
         this.dragSystem = new DragSystem(document.getElementById('game-area'));
-        this.ui = new UIController(this);
-        this.currentRoom = 'bedroom';
+        this.ui = null; // Set after construction
+        this.currentScene = 'bedroom';
         this.isInitialized = false;
     }
 
@@ -18,51 +19,147 @@ class Game {
 
         // Initialize character system
         this.characterManager.init();
-
-        // Try to load saved state
         this.characterManager.load();
 
-        // Load saved room
-        const savedRoom = localStorage.getItem('kirabira_room');
-        if (savedRoom) this.currentRoom = savedRoom;
+        // Load saved scene
+        const savedScene = localStorage.getItem('kirabira_scene');
+        if (savedScene) this.currentScene = savedScene;
 
         // Initialize drag system
         this.dragSystem.init();
-        this.dragSystem.onDrop = (itemData, target) => {
-            if (target === 'character') {
-                const char = this.characterManager.getActive();
+
+        // Clothing drop: snap to the character it was dropped on
+        this.dragSystem.onClothingDrop = (itemData, charId) => {
+            const char = this.characterManager.get(charId);
+            if (char) {
                 char.equip(itemData);
-                this.renderCharacter();
-                this.ui.showWardrobe(this.ui.currentCategory);
-                this.showToast(`Equipped ${itemData.name}! 👗`);
+                this.renderCharacterInScene(charId);
+                // Snap animation
+                const el = document.querySelector(`.scene-character[data-char-id="${charId}"]`);
+                if (el) {
+                    el.classList.add('snap-anim');
+                    setTimeout(() => el.classList.remove('snap-anim'), 400);
+                }
+                this.ui?.showWardrobe(this.ui.currentCategory);
+                this.showToast(`${char.name} equipped ${itemData.name}! 👗`);
             }
         };
 
+        // When character is moved in scene
+        this.dragSystem.onCharacterMoved = (charId, x, y) => {
+            const char = this.characterManager.get(charId);
+            if (char) {
+                char.x = x;
+                char.y = y;
+            }
+        };
+
+        // When character is tapped (not dragged)
+        this.dragSystem.onCharacterTap = (charId) => {
+            this._onCharacterTap(charId);
+        };
+
         // Initialize UI
+        this.ui = new UIController(this);
         this.ui.init();
 
-        // Render initial state
-        this.switchRoom(this.currentRoom);
-        this.renderCharacter();
-
-        // Setup expression cycling on character tap
-        this._bindCharacterTap();
+        // Render initial scene and characters
+        this.switchScene(this.currentScene);
+        this.renderAllCharacters();
 
         this.isInitialized = true;
         console.log('✨ Kira Bira ready!');
     }
 
-    // === CHARACTER RENDERING ===
-    renderCharacter() {
-        const svgEl = document.getElementById('character-svg');
-        if (!svgEl) return;
+    // === SCENE RENDERING ===
+    switchScene(sceneId) {
+        this.currentScene = sceneId;
+        const sceneBg = document.getElementById('scene-bg');
+        const roomNameEl = document.getElementById('room-name');
 
-        const char = this.characterManager.getActive();
+        const scene = SceneManager.getScene(sceneId);
+        if (!scene) return;
+
+        // Get game area dimensions for scene generation
+        const gameArea = document.getElementById('game-area');
+        const w = gameArea.offsetWidth || 800;
+        const h = gameArea.offsetHeight || 600;
+
+        // Generate rich SVG landscape
+        sceneBg.innerHTML = SceneManager.renderScene(sceneId, w, h);
+
+        // Update room name
+        if (roomNameEl) {
+            roomNameEl.textContent = scene.name;
+        }
+
+        localStorage.setItem('kirabira_scene', sceneId);
+
+        // Re-render characters after scene change
+        this.renderAllCharacters();
+    }
+
+    // === MULTI-CHARACTER RENDERING ===
+    renderAllCharacters() {
+        const layer = document.getElementById('characters-layer');
+        if (!layer) return;
+        layer.innerHTML = '';
+
+        const charsInScene = this.characterManager.getInScene();
+        charsInScene.forEach(char => {
+            this._createCharacterElement(char, layer);
+        });
+    }
+
+    _createCharacterElement(char, layer) {
+        const el = document.createElement('div');
+        el.className = 'scene-character';
+        el.dataset.charId = char.id;
+
+        // Position
+        el.style.left = char.x + '%';
+        el.style.top = char.y + '%';
+        el.style.transform = 'translate(-50%, -50%)';
+
+        // Mark active
+        if (char.id === this.characterManager.activeCharId) {
+            el.classList.add('selected');
+        }
+
+        // Render SVG
+        const svgContent = this._buildCharacterSVG(char);
+        el.innerHTML = `
+            <svg viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+                ${svgContent}
+            </svg>
+            <div class="char-name-tag">${char.name}</div>
+        `;
+
+        layer.appendChild(el);
+
+        // Make movable in scene
+        this.dragSystem.makeCharacterMovable(el, char.id);
+    }
+
+    renderCharacterInScene(charId) {
+        const el = document.querySelector(`.scene-character[data-char-id="${charId}"]`);
+        if (!el) return;
+
+        const char = this.characterManager.get(charId);
         if (!char) return;
 
+        const svgContent = this._buildCharacterSVG(char);
+        const svg = el.querySelector('svg');
+        if (svg) {
+            svg.innerHTML = svgContent;
+        }
+    }
+
+    // Build character SVG with patterns and effects
+    _buildCharacterSVG(char) {
         let svgContent = char.render();
 
-        // Add pattern overlays for equipped items with patterns
+        // Pattern defs
         let patternDefs = '';
         Object.entries(char.equipped).forEach(([category, item]) => {
             if (item && item.pattern) {
@@ -70,7 +167,7 @@ class Game {
             }
         });
 
-        // Add sparkle effects
+        // Sparkle effects
         let effectOverlays = '';
         Object.entries(char.equipped).forEach(([category, item]) => {
             if (item && item.effect === 'sparkle') {
@@ -79,7 +176,7 @@ class Game {
             }
         });
 
-        // Add effect classes/styles to clothing groups
+        // Other effects (glow, rainbow, galaxy)
         Object.entries(char.equipped).forEach(([category, item]) => {
             if (item && item.effect && item.effect !== 'sparkle') {
                 const effectCSS = this.aiDesigner.getEffectCSS(item.effect);
@@ -90,7 +187,6 @@ class Game {
                     );
                 }
             }
-            // Add pattern overlay rectangle
             if (item && item.pattern) {
                 const bounds = this._getItemBounds(category);
                 svgContent += `
@@ -100,7 +196,7 @@ class Game {
             }
         });
 
-        svgEl.innerHTML = patternDefs + svgContent + effectOverlays;
+        return patternDefs + svgContent + effectOverlays;
     }
 
     _getItemBounds(category) {
@@ -115,119 +211,87 @@ class Game {
         return bounds[category] || { x: 100, y: 100, width: 100, height: 100 };
     }
 
-    // === ROOM MANAGEMENT ===
-    switchRoom(roomId) {
-        this.currentRoom = roomId;
-        const roomBg = document.getElementById('room-bg');
-        const roomNameEl = document.getElementById('room-name');
-        const roomObjects = document.getElementById('room-objects');
+    // === CHARACTER INTERACTION ===
+    _onCharacterTap(charId) {
+        // Select this character as active
+        const prevActive = this.characterManager.activeCharId;
+        this.characterManager.setActive(charId);
 
-        const room = AssetLibrary.rooms.find(r => r.id === roomId);
-        if (!room) return;
+        // Update visual selections
+        document.querySelectorAll('.scene-character').forEach(el => {
+            el.classList.toggle('selected', el.dataset.charId === charId);
+        });
 
-        // Update background
-        roomBg.className = room.cssClass;
+        // Cycle expression on tap
+        const char = this.characterManager.getActive();
+        const expressions = ['happy', 'surprised', 'sad'];
+        const currentIdx = expressions.indexOf(char.expression);
+        char.setExpression(expressions[(currentIdx + 1) % expressions.length]);
+        this.renderCharacterInScene(charId);
 
-        // Update name
-        if (roomNameEl) {
-            roomNameEl.textContent = room.name;
+        // Update UI for new active character
+        this.ui?.showWardrobe(this.ui?.currentCategory || 'tops');
+
+        if (prevActive !== charId) {
+            this.showToast(`Playing as ${char.name}! 🌟`);
         }
-
-        // Add room decorations
-        if (roomObjects) {
-            roomObjects.innerHTML = '';
-            const decorations = AssetLibrary.getRoomDecorations(roomId);
-            decorations.forEach(deco => {
-                const el = document.createElement('div');
-                el.style.position = 'absolute';
-                el.style.left = deco.x;
-                el.style.top = deco.y;
-                el.style.pointerEvents = 'none';
-                if (deco.type === 'emoji') {
-                    el.style.fontSize = (deco.size || 24) + 'px';
-                    el.textContent = deco.content;
-                }
-                roomObjects.appendChild(el);
-            });
-        }
-
-        localStorage.setItem('kirabira_room', roomId);
     }
 
-    // === EXPRESSION CYCLING ===
-    _bindCharacterTap() {
-        const charContainer = document.getElementById('character-container');
-        if (!charContainer) return;
-
-        const expressions = ['happy', 'surprised', 'sad'];
-        let exprIndex = 0;
-
-        charContainer.addEventListener('click', (e) => {
-            // Don't cycle during drag
-            if (this.dragSystem.isDragging) return;
-            
-            exprIndex = (exprIndex + 1) % expressions.length;
-            const char = this.characterManager.getActive();
-            char.setExpression(expressions[exprIndex]);
-            this.renderCharacter();
-
-            // Small bounce animation
-            charContainer.style.transition = 'transform 0.2s ease';
-            charContainer.style.transform = 'translateX(-50%) scale(1.05)';
-            setTimeout(() => {
-                charContainer.style.transform = 'translateX(-50%) scale(1)';
-            }, 200);
-        });
+    // Render only the active character (for quick updates from designer)
+    renderCharacter() {
+        const charId = this.characterManager.activeCharId;
+        this.renderCharacterInScene(charId);
     }
 
     // === SAVE / LOAD ===
     save() {
         this.characterManager.save();
-        localStorage.setItem('kirabira_room', this.currentRoom);
+        localStorage.setItem('kirabira_scene', this.currentScene);
     }
 
     load() {
         this.characterManager.load();
-        const room = localStorage.getItem('kirabira_room');
-        if (room) this.switchRoom(room);
-        this.renderCharacter();
-        this.ui.refresh();
+        const scene = localStorage.getItem('kirabira_scene');
+        if (scene) this.currentScene = scene;
+        this.switchScene(this.currentScene);
+        this.ui?.refresh();
     }
 
     // === SCREENSHOT ===
     async takeScreenshot() {
         try {
             const gameArea = document.getElementById('game-area');
-            // Use the SVG character as a basic screenshot approach
-            const svgEl = document.getElementById('character-svg');
-            const svgData = new XMLSerializer().serializeToString(svgEl);
-            const blob = new Blob([svgData], { type: 'image/svg+xml' });
-            const url = URL.createObjectURL(blob);
+            const sceneBg = document.getElementById('scene-bg');
+            const sceneSvg = sceneBg?.querySelector('svg');
 
-            // Create download link
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `kirabira_${Date.now()}.svg`;
-            a.click();
-            URL.revokeObjectURL(url);
-
-            this.showToast('Screenshot saved! 📸');
+            if (sceneSvg) {
+                // Clone the scene SVG and overlay characters onto it
+                const clone = sceneSvg.cloneNode(true);
+                // Basic screenshot of scene
+                const svgData = new XMLSerializer().serializeToString(clone);
+                const blob = new Blob([svgData], { type: 'image/svg+xml' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `kirabira_${Date.now()}.svg`;
+                a.click();
+                URL.revokeObjectURL(url);
+                this.showToast('Screenshot saved! 📸');
+            }
         } catch (e) {
             console.error('Screenshot failed:', e);
             this.showToast('Screenshot failed 😅');
         }
     }
 
-    // === TOAST NOTIFICATIONS ===
+    // === TOAST ===
     showToast(message) {
         const container = document.getElementById('toast-container');
         if (!container) return;
-
         const toast = document.createElement('div');
         toast.className = 'toast';
         toast.textContent = message;
         container.appendChild(toast);
-
         setTimeout(() => toast.remove(), 3000);
     }
 }
@@ -236,7 +300,6 @@ class Game {
 document.addEventListener('DOMContentLoaded', () => {
     const game = new Game();
 
-    // Splash screen play button
     const btnPlay = document.getElementById('btn-play');
     if (btnPlay) {
         btnPlay.addEventListener('click', () => {
@@ -254,13 +317,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Register service worker
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').catch(err => {
             console.log('SW registration failed:', err);
         });
     }
 
-    // Make game globally available for debugging
     window.kiraBiraGame = game;
 });

@@ -13,6 +13,11 @@ class Character {
         this.eyeStyle = charData.eyeStyle || 'big';
         this.expression = charData.expression || 'happy';
 
+        // Scene position (percentage of game area)
+        this.x = charData.x || 50;
+        this.y = charData.y || 60;
+        this.inScene = charData.inScene !== undefined ? charData.inScene : true;
+
         // Equipped items: one per slot
         this.equipped = {
             tops: null,
@@ -143,6 +148,9 @@ class Character {
             hairStyle: this.hairStyle,
             eyeStyle: this.eyeStyle,
             expression: this.expression,
+            x: this.x,
+            y: this.y,
+            inScene: this.inScene,
             equipped: JSON.parse(JSON.stringify(this.equipped)),
         };
     }
@@ -165,9 +173,17 @@ class CharacterManager {
     }
 
     init() {
-        // Create default characters
-        AssetLibrary.characters.forEach(charData => {
-            this.characters.set(charData.id, new Character(charData));
+        // Create default characters with spread-out positions
+        const defaultPositions = [
+            { x: 35, y: 55 },
+            { x: 60, y: 55 },
+            { x: 20, y: 60 },
+            { x: 78, y: 58 },
+        ];
+        AssetLibrary.characters.forEach((charData, i) => {
+            const pos = defaultPositions[i] || { x: 30 + i * 20, y: 55 };
+            const charWithPos = { ...charData, x: pos.x, y: pos.y, inScene: true };
+            this.characters.set(charData.id, new Character(charWithPos));
         });
         this.activeCharId = 'kira';
     }
@@ -183,8 +199,32 @@ class CharacterManager {
         return this.getActive();
     }
 
+    get(charId) {
+        return this.characters.get(charId);
+    }
+
     getAll() {
         return Array.from(this.characters.values());
+    }
+
+    getInScene() {
+        return this.getAll().filter(c => c.inScene);
+    }
+
+    // Find nearest character to a point (for clothing snap)
+    findNearest(x, y, maxDist = 25) {
+        let nearest = null;
+        let bestDist = Infinity;
+        this.getInScene().forEach(char => {
+            const dx = char.x - x;
+            const dy = char.y - y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < bestDist && dist < maxDist) {
+                bestDist = dist;
+                nearest = char;
+            }
+        });
+        return nearest;
     }
 
     // Save all characters to localStorage

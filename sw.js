@@ -1,10 +1,11 @@
 // Kira Bira Service Worker
-const CACHE_NAME = 'kirabira-v1';
+const CACHE_NAME = 'kirabira-v2';
 const ASSETS = [
     '/',
     '/index.html',
     '/style.css',
     '/js/assets.js',
+    '/js/scenes.js',
     '/js/character.js',
     '/js/drag.js',
     '/js/ai-designer.js',

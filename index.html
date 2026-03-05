@@ -49,21 +49,16 @@
 
         <!-- Game Canvas Area -->
         <div id="game-area">
-            <!-- Room Background -->
-            <div id="room-bg"></div>
-            
-            <!-- Character Container -->
-            <div id="character-container">
-                <svg id="character-svg" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Character will be rendered here -->
-                </svg>
+            <!-- Scene Background (rich SVG landscapes) -->
+            <div id="scene-container">
+                <div id="scene-bg"></div>
             </div>
+            
+            <!-- Characters Layer - multiple characters in scene -->
+            <div id="characters-layer"></div>
 
             <!-- Draggable Items Layer -->
             <div id="items-layer"></div>
-
-            <!-- Room Objects -->
-            <div id="room-objects"></div>
         </div>
 
         <!-- Bottom Panel: Wardrobe / AI Designer -->
@@ -187,6 +182,7 @@
 
     <!-- Scripts -->
     <script src="js/assets.js"></script>
+    <script src="js/scenes.js"></script>
     <script src="js/character.js"></script>
     <script src="js/drag.js"></script>
     <script src="js/ai-designer.js"></script>
