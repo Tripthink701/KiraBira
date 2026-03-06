@@ -12,6 +12,7 @@ class Character {
         this.hairStyle = charData.hairStyle;
         this.eyeStyle = charData.eyeStyle || 'big';
         this.expression = charData.expression || 'happy';
+        this.ageGroup = charData.ageGroup || 'adult';
 
         // Scene position (percentage of game area)
         this.x = charData.x || 50;
@@ -148,6 +149,7 @@ class Character {
             hairStyle: this.hairStyle,
             eyeStyle: this.eyeStyle,
             expression: this.expression,
+            ageGroup: this.ageGroup,
             x: this.x,
             y: this.y,
             inScene: this.inScene,
@@ -173,18 +175,45 @@ class CharacterManager {
     }
 
     init() {
-        // Create default characters with spread-out positions
-        const defaultPositions = [
-            { x: 35, y: 55 },
-            { x: 60, y: 55 },
-            { x: 20, y: 60 },
-            { x: 78, y: 58 },
-        ];
-        AssetLibrary.characters.forEach((charData, i) => {
-            const pos = defaultPositions[i] || { x: 30 + i * 20, y: 55 };
+        // Staggered default positions by age group so characters spread naturally
+        const positions = {
+            adult: [
+                { x: 15, y: 50 }, { x: 35, y: 48 }, { x: 58, y: 50 }, { x: 78, y: 48 },
+            ],
+            teen: [
+                { x: 24, y: 55 }, { x: 46, y: 53 }, { x: 67, y: 55 }, { x: 86, y: 53 },
+            ],
+            child: [
+                { x: 10, y: 62 }, { x: 32, y: 60 }, { x: 53, y: 62 }, { x: 73, y: 60 },
+            ],
+        };
+        const counters = { adult: 0, teen: 0, child: 0 };
+
+        AssetLibrary.characters.forEach((charData) => {
+            const group = charData.ageGroup || 'adult';
+            const groupPositions = positions[group] || positions.adult;
+            const pos = groupPositions[counters[group]++] || { x: 50, y: 55 };
+
             const charWithPos = { ...charData, x: pos.x, y: pos.y, inScene: true };
-            this.characters.set(charData.id, new Character(charWithPos));
+            const char = new Character(charWithPos);
+
+            // Apply default clothing defined in asset data
+            if (charData.defaultEquipped) {
+                Object.entries(charData.defaultEquipped).forEach(([cat, item]) => {
+                    if (item) {
+                        char.equipped[cat] = {
+                            id: item.id,
+                            color: item.color,
+                            pattern: item.pattern || null,
+                            effect: item.effect || null,
+                        };
+                    }
+                });
+            }
+
+            this.characters.set(charData.id, char);
         });
+
         this.activeCharId = 'kira';
     }
 
@@ -237,15 +266,17 @@ class CharacterManager {
         localStorage.setItem('kirabira_active_char', this.activeCharId);
     }
 
-    // Load from localStorage
+    // Load from localStorage — only updates characters that exist in the current roster
     load() {
         try {
             const data = JSON.parse(localStorage.getItem('kirabira_characters'));
             const activeId = localStorage.getItem('kirabira_active_char');
-            
+
             if (data) {
                 Object.entries(data).forEach(([id, charData]) => {
-                    this.characters.set(id, Character.fromJSON(charData));
+                    if (this.characters.has(id)) {
+                        this.characters.set(id, Character.fromJSON(charData));
+                    }
                 });
             }
             if (activeId && this.characters.has(activeId)) {

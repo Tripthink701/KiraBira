@@ -295,14 +295,25 @@ body {
     box-shadow: var(--shadow-sm);
 }
 
+/* Age-based character sizing — adults use the base .scene-character size */
+.scene-character[data-age="teen"] {
+    width: 112px;
+    height: 192px;
+}
+
+.scene-character[data-age="child"] {
+    width: 90px;
+    height: 156px;
+}
+
 /* Clothing drop highlight on character */
 .scene-character.drop-highlight {
     animation: dropPulse 0.5s ease infinite alternate;
 }
 
 @keyframes dropPulse {
-    from { filter: drop-shadow(0 0 6px var(--purple)); }
-    to { filter: drop-shadow(0 0 14px var(--purple)) drop-shadow(0 0 24px rgba(192,132,252,0.4)); }
+    from { transform: translate(-50%, -50%); filter: drop-shadow(0 0 6px var(--purple)); }
+    to   { transform: translate(-50%, -50%); filter: drop-shadow(0 0 14px var(--purple)) drop-shadow(0 0 24px rgba(192,132,252,0.4)); }
 }
 
 /* Snap animation when clothing is applied */
@@ -311,9 +322,9 @@ body {
 }
 
 @keyframes snapBounce {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.08); }
-    100% { transform: scale(1); }
+    0%   { transform: translate(-50%, -50%) scale(1); }
+    50%  { transform: translate(-50%, -50%) scale(1.08); }
+    100% { transform: translate(-50%, -50%) scale(1); }
 }
 
 /* === Bottom Panel === */
@@ -926,6 +937,16 @@ body {
         height: 290px;
     }
 
+    .scene-character[data-age="teen"] {
+        width: 136px;
+        height: 232px;
+    }
+
+    .scene-character[data-age="child"] {
+        width: 110px;
+        height: 188px;
+    }
+
     .items-grid {
         grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
     }
@@ -951,6 +972,16 @@ body {
     .scene-character {
         width: 180px;
         height: 300px;
+    }
+
+    .scene-character[data-age="teen"] {
+        width: 144px;
+        height: 240px;
+    }
+
+    .scene-character[data-age="child"] {
+        width: 117px;
+        height: 195px;
     }
 }
 

@@ -115,6 +115,7 @@ class Game {
         const el = document.createElement('div');
         el.className = 'scene-character';
         el.dataset.charId = char.id;
+        el.dataset.age = char.ageGroup || 'adult';
 
         // Position
         el.style.left = char.x + '%';
