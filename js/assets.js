@@ -335,110 +335,183 @@ const AssetLibrary = {
 
     _getHead(skin, charData) {
         const expressions = {
-            happy: { leftEye: this._happyEye(120), rightEye: this._happyEye(180), mouth: this._happyMouth() },
-            sad: { leftEye: this._sadEye(120), rightEye: this._sadEye(180), mouth: this._sadMouth() },
-            surprised: { leftEye: this._surprisedEye(120), rightEye: this._surprisedEye(180), mouth: this._surprisedMouth() },
+            happy:     { leftEye: this._happyEye(118),     rightEye: this._happyEye(182),     mouth: this._happyMouth() },
+            sad:       { leftEye: this._sadEye(118),       rightEye: this._sadEye(182),       mouth: this._sadMouth() },
+            surprised: { leftEye: this._surprisedEye(118), rightEye: this._surprisedEye(182), mouth: this._surprisedMouth() },
         };
         const expr = expressions[charData.expression] || expressions.happy;
 
         return `
         <g class="head">
-            <!-- Head Shape -->
-            <ellipse cx="150" cy="95" rx="58" ry="65" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="2"/>
-            <!-- Blush -->
-            <ellipse cx="110" cy="108" rx="14" ry="8" fill="#FFB3B3" opacity="0.4"/>
-            <ellipse cx="190" cy="108" rx="14" ry="8" fill="#FFB3B3" opacity="0.4"/>
+            <!-- Ears (behind head) -->
+            <ellipse cx="89" cy="96" rx="12" ry="16" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
+            <ellipse cx="211" cy="96" rx="12" ry="16" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
+            <!-- Inner ear -->
+            <ellipse cx="89" cy="96" rx="6" ry="10" fill="${skin.stroke}" opacity="0.15"/>
+            <ellipse cx="211" cy="96" rx="6" ry="10" fill="${skin.stroke}" opacity="0.15"/>
+            <!-- Head Shape — rounder, bigger -->
+            <ellipse cx="150" cy="95" rx="63" ry="70" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="2"/>
+            <!-- Blush — bigger, cuter -->
+            <ellipse cx="108" cy="112" rx="18" ry="10" fill="#FF9999" opacity="0.35"/>
+            <ellipse cx="192" cy="112" rx="18" ry="10" fill="#FF9999" opacity="0.35"/>
             <!-- Eyes -->
             ${expr.leftEye}
             ${expr.rightEye}
             <!-- Mouth -->
             ${expr.mouth}
-            <!-- Ears -->
-            <ellipse cx="93" cy="95" rx="10" ry="14" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
-            <ellipse cx="207" cy="95" rx="10" ry="14" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
         </g>`;
     },
 
-    // Expression helpers
+    // Expression helpers — Toca Boca style: big eyes with iris, expressive mouths
     _happyEye(cx) {
         return `
         <g class="eye">
-            <ellipse cx="${cx}" cy="90" rx="12" ry="14" fill="white" stroke="#333" stroke-width="1.5"/>
-            <ellipse cx="${cx + 2}" cy="92" rx="7" ry="8" fill="#333"/>
-            <circle cx="${cx + 4}" cy="88" r="3" fill="white"/>
-            <circle cx="${cx}" cy="93" r="1.5" fill="white" opacity="0.6"/>
+            <!-- White -->
+            <ellipse cx="${cx}" cy="90" rx="14" ry="16" fill="white" stroke="#2D2D2D" stroke-width="1.5"/>
+            <!-- Iris -->
+            <ellipse cx="${cx}" cy="92" rx="9" ry="11" fill="#5BA3C9"/>
+            <!-- Pupil -->
+            <ellipse cx="${cx}" cy="93" rx="5.5" ry="7" fill="#1A1A2E"/>
+            <!-- Main shine -->
+            <circle cx="${cx + 5}" cy="87" r="4" fill="white"/>
+            <!-- Small lower shine -->
+            <circle cx="${cx - 2}" cy="97" r="2" fill="white" opacity="0.6"/>
         </g>`;
     },
 
     _sadEye(cx) {
         return `
         <g class="eye">
-            <ellipse cx="${cx}" cy="92" rx="11" ry="12" fill="white" stroke="#333" stroke-width="1.5"/>
-            <ellipse cx="${cx}" cy="94" rx="6" ry="7" fill="#333"/>
-            <circle cx="${cx + 3}" cy="90" r="2.5" fill="white"/>
-            <path d="M${cx - 10} ${84} Q${cx} ${80} ${cx + 10} ${84}" fill="none" stroke="#333" stroke-width="2"/>
+            <!-- Droopy eyebrow -->
+            <path d="M${cx - 12} 82 Q${cx} 78 ${cx + 12} 84" fill="none" stroke="#2D2D2D" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- White -->
+            <ellipse cx="${cx}" cy="93" rx="13" ry="14" fill="white" stroke="#2D2D2D" stroke-width="1.5"/>
+            <!-- Iris -->
+            <ellipse cx="${cx}" cy="95" rx="8" ry="9" fill="#5BA3C9"/>
+            <!-- Pupil -->
+            <ellipse cx="${cx}" cy="96" rx="5" ry="6" fill="#1A1A2E"/>
+            <!-- Shine -->
+            <circle cx="${cx + 4}" cy="91" r="3" fill="white"/>
+            <!-- Tear drop -->
+            <ellipse cx="${cx + 8}" cy="108" rx="3" ry="5" fill="#AEE0F5" opacity="0.8"/>
         </g>`;
     },
 
     _surprisedEye(cx) {
         return `
         <g class="eye">
-            <circle cx="${cx}" cy="90" r="14" fill="white" stroke="#333" stroke-width="1.5"/>
-            <circle cx="${cx + 1}" cy="91" r="8" fill="#333"/>
-            <circle cx="${cx + 3}" cy="87" r="3.5" fill="white"/>
+            <!-- White — round wide open -->
+            <circle cx="${cx}" cy="90" r="16" fill="white" stroke="#2D2D2D" stroke-width="1.5"/>
+            <!-- Iris -->
+            <circle cx="${cx}" cy="91" r="10" fill="#5BA3C9"/>
+            <!-- Pupil — small for surprised look -->
+            <circle cx="${cx}" cy="92" r="6" fill="#1A1A2E"/>
+            <!-- Shine -->
+            <circle cx="${cx + 5}" cy="86" r="4" fill="white"/>
         </g>`;
     },
 
     _happyMouth() {
-        return `<path d="M135 118 Q150 132 165 118" fill="none" stroke="#E84580" stroke-width="2.5" stroke-linecap="round"/>`;
+        // Filled curved smile — shows teeth/inner
+        return `
+        <g class="mouth">
+            <path d="M130 118 Q150 140 170 118" fill="#E84580" stroke="#C0345A" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M132 120 Q150 136 168 120" fill="white" opacity="0.4"/>
+        </g>`;
     },
 
     _sadMouth() {
-        return `<path d="M135 125 Q150 118 165 125" fill="none" stroke="#E84580" stroke-width="2.5" stroke-linecap="round"/>`;
+        return `<path d="M133 128 Q150 118 167 128" fill="none" stroke="#E84580" stroke-width="3" stroke-linecap="round"/>`;
     },
 
     _surprisedMouth() {
-        return `<ellipse cx="150" cy="122" rx="8" ry="10" fill="#E84580" stroke="#C0345A" stroke-width="1"/>`;
+        return `<ellipse cx="150" cy="124" rx="10" ry="13" fill="#E84580" stroke="#C0345A" stroke-width="1.5"/>`;
     },
 
-    // === HAIR STYLES ===
+    // === HAIR STYLES — Toca Boca style: big, bold, voluminous ===
     _getBackHair(style, hair) {
+        const hi = lighten(hair.fill, 50); // highlight color
         const styles = {
-            long: `<path d="M90 60 Q90 30 150 25 Q210 30 210 60 L215 200 Q215 210 205 210 L200 180 Q195 140 150 160 Q105 140 100 180 L95 210 Q85 210 85 200 Z" 
-                        fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>`,
-            short: `<path d="M92 60 Q92 28 150 22 Q208 28 208 60 L210 120 Q208 130 200 128 L195 100 Q190 85 150 90 Q110 85 105 100 L100 128 Q92 130 90 120 Z" 
-                        fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>`,
+            long: `
+                <!-- Long flowing panels -->
+                <path d="M86 58 Q86 20 150 14 Q214 20 214 58 L222 235 Q222 248 208 246
+                         L202 185 Q198 138 150 158 Q102 138 98 185 L92 246 Q78 248 78 235 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
+                <!-- Shine -->
+                <path d="M118 24 Q124 65 115 115" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
+
+            short: `
+                <path d="M90 56 Q90 22 150 16 Q210 22 210 56 L212 118 Q210 132 200 130
+                         L196 100 Q192 80 150 85 Q108 80 104 100 L100 130 Q90 132 88 118 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
+                <path d="M116 20 Q122 55 114 95" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
+
             twintails: `
-                <path d="M90 60 Q90 30 150 25 Q210 30 210 60 L208 100 Q200 90 150 95 Q100 90 92 100 Z" 
+                <!-- Top mass -->
+                <path d="M90 56 Q90 22 150 16 Q210 22 210 56 L210 98 Q200 88 150 92 Q100 88 90 98 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
-                <path d="M88 85 Q75 90 70 140 Q68 190 75 220 Q80 230 88 225 Q95 200 92 140 Z" 
+                <!-- Left pigtail — big and round -->
+                <path d="M84 80 Q60 86 52 148 Q46 205 60 242 Q70 262 84 255
+                         Q98 238 94 172 Q90 118 90 94 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
-                <path d="M212 85 Q225 90 230 140 Q232 190 225 220 Q220 230 212 225 Q205 200 208 140 Z" 
-                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>`,
-            curly: `<path d="M85 60 Q85 25 150 20 Q215 25 215 60 
-                         Q220 80 218 100 Q225 110 220 120 Q215 130 210 125 
-                         Q205 110 200 120 L195 110 Q190 90 150 95 Q110 90 105 110 L100 120 
-                         Q95 130 90 125 Q85 130 80 120 Q75 110 82 100 Q80 80 85 60 Z" 
-                        fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>`,
+                <!-- Right pigtail -->
+                <path d="M216 80 Q240 86 248 148 Q254 205 240 242 Q230 262 216 255
+                         Q202 238 206 172 Q210 118 210 94 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
+                <!-- Shine on top -->
+                <path d="M118 22 Q124 52 116 85" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
+
+            curly: `
+                <path d="M82 56 Q82 20 150 14 Q218 20 218 56
+                         Q226 78 222 102 Q232 116 225 130 Q218 142 208 133
+                         Q202 116 196 128 L192 110 Q188 86 150 92 Q112 86 108 110 L104 128
+                         Q98 142 90 133 Q80 142 75 130 Q68 116 78 102 Q74 78 82 56 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
+                <path d="M116 20 Q122 55 114 90" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
         };
         return `<g class="back-hair">${styles[style] || styles.long}</g>`;
     },
 
     _getFrontHair(style, hair) {
+        const hi = lighten(hair.fill, 55);
         const bangs = {
-            long: `<path d="M95 60 Q95 40 150 35 Q205 40 205 60 L200 78 Q190 72 150 75 Q110 72 100 78 Z" 
-                        fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>`,
-            short: `<path d="M95 58 Q95 38 150 33 Q205 38 205 58 L200 72 Q190 68 150 70 Q110 68 100 72 Z" 
-                        fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>`,
-            twintails: `<path d="M95 58 Q95 38 150 33 Q205 38 205 58 L200 74 Q190 70 150 72 Q110 70 100 74 Z" 
-                             fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
-                        <circle cx="88" cy="72" r="10" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
-                        <circle cx="212" cy="72" r="10" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>`,
-            curly: `<path d="M92 58 Q90 35 150 30 Q210 35 208 58 
-                         Q210 65 207 72 Q200 68 150 70 Q100 68 93 72 Q90 65 92 58 Z" 
-                        fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
-                    <circle cx="98" cy="62" r="6" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
-                    <circle cx="202" cy="62" r="6" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>`,
+            long: `
+                <!-- Main bang shape -->
+                <path d="M91 57 Q91 34 150 28 Q209 34 209 57 L204 78 Q192 70 150 73 Q108 70 96 78 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
+                <!-- Left side piece -->
+                <path d="M91 62 Q80 88 83 122 Q86 136 94 132 Q100 120 97 95 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <!-- Right side piece -->
+                <path d="M209 62 Q220 88 217 122 Q214 136 206 132 Q200 120 203 95 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <path d="M118 33 Q124 56 118 74" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.4"/>`,
+
+            short: `
+                <path d="M92 56 Q92 32 150 26 Q208 32 208 56 L202 72 Q190 66 150 68 Q110 66 98 72 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
+                <path d="M116 30 Q122 52 116 68" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.4"/>`,
+
+            twintails: `
+                <!-- Bang base -->
+                <path d="M92 56 Q92 32 150 26 Q208 32 208 56 L202 74 Q190 68 150 71 Q110 68 98 74 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
+                <!-- Left tie circle -->
+                <circle cx="86" cy="74" r="13" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
+                <!-- Right tie circle -->
+                <circle cx="214" cy="74" r="13" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
+                <path d="M116 30 Q122 52 116 68" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.4"/>`,
+
+            curly: `
+                <path d="M90 56 Q88 30 150 24 Q212 30 210 56 Q213 65 208 74
+                         Q198 68 150 70 Q102 68 92 74 Q87 65 90 56 Z"
+                      fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
+                <!-- Curly bumps on fringe -->
+                <circle cx="100" cy="60" r="8" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <circle cx="117" cy="54" r="6" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <circle cx="200" cy="60" r="8" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <circle cx="183" cy="54" r="6" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <path d="M118 30 Q124 52 118 68" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.4"/>`,
         };
         return `<g class="front-hair">${bangs[style] || bangs.long}</g>`;
     },

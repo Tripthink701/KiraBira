@@ -167,6 +167,9 @@ class Character {
     }
 }
 
+// Bump this whenever the character roster or save format changes
+const SAVE_VERSION = 'v2';
+
 // Character Manager - handles multiple characters
 class CharacterManager {
     constructor() {
@@ -264,11 +267,21 @@ class CharacterManager {
         });
         localStorage.setItem('kirabira_characters', JSON.stringify(data));
         localStorage.setItem('kirabira_active_char', this.activeCharId);
+        localStorage.setItem('kirabira_version', SAVE_VERSION);
     }
 
     // Load from localStorage — only updates characters that exist in the current roster
     load() {
         try {
+            // If save version doesn't match, discard old save and use fresh defaults
+            const savedVersion = localStorage.getItem('kirabira_version');
+            if (savedVersion !== SAVE_VERSION) {
+                localStorage.removeItem('kirabira_characters');
+                localStorage.removeItem('kirabira_active_char');
+                localStorage.removeItem('kirabira_version');
+                return;
+            }
+
             const data = JSON.parse(localStorage.getItem('kirabira_characters'));
             const activeId = localStorage.getItem('kirabira_active_char');
 
