@@ -1,21 +1,24 @@
 // Kira Bira Service Worker
-const CACHE_NAME = 'kirabira-v2';
+const CACHE_NAME = 'kirabira-v5';
 const ASSETS = [
     '/',
     '/index.html',
-    '/style.css',
-    '/js/assets.js',
-    '/js/scenes.js',
-    '/js/character.js',
-    '/js/drag.js',
-    '/js/ai-designer.js',
-    '/js/ui.js',
-    '/js/game.js',
+    '/style.css?v=5',
+    '/js/assets.js?v=5',
+    '/js/scenes.js?v=5',
+    '/js/world-map.js?v=5',
+    '/js/buildings.js?v=5',
+    '/js/navigation.js?v=5',
+    '/js/character.js?v=5',
+    '/js/drag.js?v=5',
+    '/js/ai-designer.js?v=5',
+    '/js/ui.js?v=5',
+    '/js/game.js?v=5',
     '/manifest.json',
     '/assets/icon.svg',
 ];
 
-// Install - cache assets
+// Install - cache assets, skip waiting immediately
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME)
@@ -24,7 +27,7 @@ self.addEventListener('install', (event) => {
     );
 });
 
-// Activate - clean old caches
+// Activate - clean ALL old caches and claim clients
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then(keys =>
@@ -36,15 +39,16 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// Fetch - serve from cache, fallback to network
+// Fetch - NETWORK FIRST, fallback to cache
 self.addEventListener('fetch', (event) => {
     event.respondWith(
-        caches.match(event.request)
-            .then(cached => cached || fetch(event.request))
-            .catch(() => {
-                if (event.request.destination === 'document') {
-                    return caches.match('/index.html');
-                }
+        fetch(event.request)
+            .then(response => {
+                // Update cache with fresh copy
+                const clone = response.clone();
+                caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+                return response;
             })
+            .catch(() => caches.match(event.request))
     );
 });

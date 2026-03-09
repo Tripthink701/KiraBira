@@ -328,7 +328,7 @@ class UIController {
             }
 
             // Mini character preview
-            const miniSvg = `<svg viewBox="60 20 180 200" xmlns="http://www.w3.org/2000/svg">
+            const miniSvg = `<svg viewBox="40 10 220 220" xmlns="http://www.w3.org/2000/svg">
                 ${AssetLibrary.generateCharacterSVG(char, {})}
             </svg>`;
 
@@ -395,13 +395,15 @@ class UIController {
 
     _handleMenuAction(action) {
         switch (action) {
-            case 'new':
+            case 'new': {
                 const char = this.game.characterManager.getActive();
+                if (!char) break;
                 Object.keys(char.equipped).forEach(k => char.equipped[k] = null);
                 this.game.renderCharacter();
                 this.showWardrobe(this.currentCategory);
                 this.game.showToast('Fresh start! ✨');
                 break;
+            }
             case 'saved':
                 this.game.load();
                 this.game.showToast('Outfit loaded! 💫');

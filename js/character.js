@@ -168,7 +168,7 @@ class Character {
 }
 
 // Bump this whenever the character roster or save format changes
-const SAVE_VERSION = 'v2';
+const SAVE_VERSION = 'v4-toca';
 
 // Character Manager - handles multiple characters
 class CharacterManager {

@@ -10,6 +10,7 @@ class Game {
         this.aiDesigner = new AIDesigner();
         this.dragSystem = new DragSystem(document.getElementById('game-area'));
         this.ui = null; // Set after construction
+        this.navigation = null; // Set after construction
         this.currentScene = 'bedroom';
         this.isInitialized = false;
     }
@@ -62,6 +63,10 @@ class Game {
         // Initialize UI
         this.ui = new UIController(this);
         this.ui.init();
+
+        // Initialize navigation (map ↔ building)
+        this.navigation = new Navigation(this);
+        this.navigation.init();
 
         // Render initial scene and characters
         this.switchScene(this.currentScene);
@@ -130,7 +135,7 @@ class Game {
         // Render SVG
         const svgContent = this._buildCharacterSVG(char);
         el.innerHTML = `
-            <svg viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 300 425" xmlns="http://www.w3.org/2000/svg">
                 ${svgContent}
             </svg>
             <div class="char-name-tag">${char.name}</div>
@@ -201,13 +206,14 @@ class Game {
     }
 
     _getItemBounds(category) {
+        // Bounds for sparkle/effect overlays — match Toca Boca body proportions
         const bounds = {
-            tops: { x: 95, y: 165, width: 110, height: 100 },
-            bottoms: { x: 100, y: 275, width: 100, height: 165 },
-            dresses: { x: 85, y: 165, width: 130, height: 225 },
-            shoes: { x: 85, y: 430, width: 130, height: 30 },
-            accessories: { x: 100, y: 0, width: 100, height: 170 },
-            hair: { x: 90, y: 15, width: 120, height: 50 },
+            tops: { x: 90, y: 195, width: 120, height: 115 },
+            bottoms: { x: 95, y: 300, width: 110, height: 100 },
+            dresses: { x: 80, y: 195, width: 140, height: 200 },
+            shoes: { x: 85, y: 380, width: 130, height: 35 },
+            accessories: { x: 90, y: 0, width: 120, height: 200 },
+            hair: { x: 80, y: 20, width: 140, height: 60 },
         };
         return bounds[category] || { x: 100, y: 100, width: 100, height: 100 };
     }
@@ -305,22 +311,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnPlay) {
         btnPlay.addEventListener('click', () => {
             const splash = document.getElementById('splash-screen');
-            const gameScreen = document.getElementById('game-screen');
+            const mapScreen = document.getElementById('map-screen');
 
             splash.style.transition = 'opacity 0.5s ease';
             splash.style.opacity = '0';
 
             setTimeout(() => {
                 splash.classList.remove('active');
-                gameScreen.classList.add('active');
+                // Go to Map first (not directly to game)
+                mapScreen.classList.add('active');
                 game.init();
             }, 500);
         });
     }
 
+    // Map menu button → open side menu
+    document.getElementById('btn-map-menu')?.addEventListener('click', () => {
+        document.getElementById('side-menu')?.classList.remove('hidden');
+    });
+
+    // Force clear old service worker caches, then register fresh
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js').catch(err => {
-            console.log('SW registration failed:', err);
+        // Clear ALL caches first to bust stale content
+        caches.keys().then(keys => {
+            keys.forEach(key => caches.delete(key));
+        });
+        // Unregister old SWs, then register fresh
+        navigator.serviceWorker.getRegistrations().then(regs => {
+            regs.forEach(reg => reg.unregister());
+            // Small delay to let unregister complete
+            setTimeout(() => {
+                navigator.serviceWorker.register('sw.js?v=4').catch(err => {
+                    console.log('SW registration failed:', err);
+                });
+            }, 200);
         });
     }
 

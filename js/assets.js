@@ -294,66 +294,70 @@ const AssetLibrary = {
         return svg;
     },
 
+    // ═══════════════════════════════════════════════════════════
+    // TOCA BOCA proportions: HUGE head (~45%), stubby body,
+    // short chunky limbs, round bean-shaped torso
+    // ═══════════════════════════════════════════════════════════
     _getBody(skin) {
         return `
         <g class="body">
-            <!-- Neck -->
-            <rect x="135" y="155" width="30" height="25" rx="8" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
-            <!-- Torso -->
-            <path d="M105 178 Q105 172 115 170 L185 170 Q195 172 195 178 L200 285 Q200 295 190 295 L110 295 Q100 295 100 285 Z" 
+            <!-- Neck (tiny, Toca Boca style) -->
+            <rect x="137" y="196" width="26" height="14" rx="8" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
+            <!-- Torso (wide, bean-shaped) -->
+            <path d="M100 210 Q98 204 110 200 L190 200 Q202 204 200 210 L205 295 Q205 312 188 312 L112 312 Q95 312 95 295 Z" 
                   fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="2"/>
-            <!-- Left Arm -->
-            <path d="M105 178 Q85 180 78 210 Q72 240 80 270" 
-                  fill="none" stroke="${skin.fill}" stroke-width="22" stroke-linecap="round"/>
-            <path d="M105 178 Q85 180 78 210 Q72 240 80 270" 
-                  fill="none" stroke="${skin.stroke}" stroke-width="24" stroke-linecap="round" opacity="0.15"/>
+            <!-- Left Arm (short, stubby) -->
+            <path d="M100 215 Q82 218 76 240 Q72 258 78 272" 
+                  fill="none" stroke="${skin.fill}" stroke-width="24" stroke-linecap="round"/>
+            <path d="M100 215 Q82 218 76 240 Q72 258 78 272" 
+                  fill="none" stroke="${skin.stroke}" stroke-width="26" stroke-linecap="round" opacity="0.15"/>
             <!-- Left Hand -->
-            <circle cx="80" cy="272" r="12" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
-            <!-- Right Arm -->
-            <path d="M195 178 Q215 180 222 210 Q228 240 220 270" 
-                  fill="none" stroke="${skin.fill}" stroke-width="22" stroke-linecap="round"/>
-            <path d="M195 178 Q215 180 222 210 Q228 240 220 270" 
-                  fill="none" stroke="${skin.stroke}" stroke-width="24" stroke-linecap="round" opacity="0.15"/>
+            <circle cx="78" cy="274" r="14" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
+            <!-- Right Arm (short, stubby) -->
+            <path d="M200 215 Q218 218 224 240 Q228 258 222 272" 
+                  fill="none" stroke="${skin.fill}" stroke-width="24" stroke-linecap="round"/>
+            <path d="M200 215 Q218 218 224 240 Q228 258 222 272" 
+                  fill="none" stroke="${skin.stroke}" stroke-width="26" stroke-linecap="round" opacity="0.15"/>
             <!-- Right Hand -->
-            <circle cx="220" cy="272" r="12" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
-            <!-- Left Leg -->
-            <path d="M120 290 Q118 340 115 380 Q112 410 115 440" 
-                  fill="none" stroke="${skin.fill}" stroke-width="26" stroke-linecap="round"/>
-            <path d="M120 290 Q118 340 115 380 Q112 410 115 440" 
-                  fill="none" stroke="${skin.stroke}" stroke-width="28" stroke-linecap="round" opacity="0.15"/>
+            <circle cx="222" cy="274" r="14" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
+            <!-- Left Leg (short, stubby) -->
+            <path d="M125 308 Q123 340 120 370 Q118 385 120 392" 
+                  fill="none" stroke="${skin.fill}" stroke-width="30" stroke-linecap="round"/>
+            <path d="M125 308 Q123 340 120 370 Q118 385 120 392" 
+                  fill="none" stroke="${skin.stroke}" stroke-width="32" stroke-linecap="round" opacity="0.15"/>
             <!-- Left Foot -->
-            <ellipse cx="115" cy="445" rx="18" ry="10" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
-            <!-- Right Leg -->
-            <path d="M180 290 Q182 340 185 380 Q188 410 185 440" 
-                  fill="none" stroke="${skin.fill}" stroke-width="26" stroke-linecap="round"/>
-            <path d="M180 290 Q182 340 185 380 Q188 410 185 440" 
-                  fill="none" stroke="${skin.stroke}" stroke-width="28" stroke-linecap="round" opacity="0.15"/>
+            <ellipse cx="120" cy="398" rx="22" ry="12" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
+            <!-- Right Leg (short, stubby) -->
+            <path d="M175 308 Q177 340 180 370 Q182 385 180 392" 
+                  fill="none" stroke="${skin.fill}" stroke-width="30" stroke-linecap="round"/>
+            <path d="M175 308 Q177 340 180 370 Q182 385 180 392" 
+                  fill="none" stroke="${skin.stroke}" stroke-width="32" stroke-linecap="round" opacity="0.15"/>
             <!-- Right Foot -->
-            <ellipse cx="185" cy="445" rx="18" ry="10" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
+            <ellipse cx="180" cy="398" rx="22" ry="12" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
         </g>`;
     },
 
     _getHead(skin, charData) {
         const expressions = {
-            happy:     { leftEye: this._happyEye(118),     rightEye: this._happyEye(182),     mouth: this._happyMouth() },
-            sad:       { leftEye: this._sadEye(118),       rightEye: this._sadEye(182),       mouth: this._sadMouth() },
-            surprised: { leftEye: this._surprisedEye(118), rightEye: this._surprisedEye(182), mouth: this._surprisedMouth() },
+            happy:     { leftEye: this._happyEye(122),     rightEye: this._happyEye(178),     mouth: this._happyMouth() },
+            sad:       { leftEye: this._sadEye(122),       rightEye: this._sadEye(178),       mouth: this._sadMouth() },
+            surprised: { leftEye: this._surprisedEye(122), rightEye: this._surprisedEye(178), mouth: this._surprisedMouth() },
         };
         const expr = expressions[charData.expression] || expressions.happy;
 
         return `
         <g class="head">
-            <!-- Ears (behind head) -->
-            <ellipse cx="89" cy="96" rx="12" ry="16" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
-            <ellipse cx="211" cy="96" rx="12" ry="16" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
+            <!-- Ears -->
+            <ellipse cx="68" cy="115" rx="14" ry="18" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
+            <ellipse cx="232" cy="115" rx="14" ry="18" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="1.5"/>
             <!-- Inner ear -->
-            <ellipse cx="89" cy="96" rx="6" ry="10" fill="${skin.stroke}" opacity="0.15"/>
-            <ellipse cx="211" cy="96" rx="6" ry="10" fill="${skin.stroke}" opacity="0.15"/>
-            <!-- Head Shape — rounder, bigger -->
-            <ellipse cx="150" cy="95" rx="63" ry="70" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="2"/>
-            <!-- Blush — bigger, cuter -->
-            <ellipse cx="108" cy="112" rx="18" ry="10" fill="#FF9999" opacity="0.35"/>
-            <ellipse cx="192" cy="112" rx="18" ry="10" fill="#FF9999" opacity="0.35"/>
+            <ellipse cx="68" cy="115" rx="7" ry="11" fill="${skin.stroke}" opacity="0.15"/>
+            <ellipse cx="232" cy="115" rx="7" ry="11" fill="${skin.stroke}" opacity="0.15"/>
+            <!-- Head — BIG round Toca Boca head -->
+            <ellipse cx="150" cy="115" rx="80" ry="88" fill="${skin.fill}" stroke="${skin.stroke}" stroke-width="2.5"/>
+            <!-- Blush — big and rosy -->
+            <ellipse cx="105" cy="128" rx="22" ry="12" fill="#FF9999" opacity="0.35"/>
+            <ellipse cx="195" cy="128" rx="22" ry="12" fill="#FF9999" opacity="0.35"/>
             <!-- Eyes -->
             ${expr.leftEye}
             ${expr.rightEye}
@@ -362,112 +366,90 @@ const AssetLibrary = {
         </g>`;
     },
 
-    // Expression helpers — Toca Boca style: big eyes with iris, expressive mouths
+    // Expression helpers — Toca Boca style: BIG eyes with iris, expressive mouths
     _happyEye(cx) {
         return `
         <g class="eye">
-            <!-- White -->
-            <ellipse cx="${cx}" cy="90" rx="14" ry="16" fill="white" stroke="#2D2D2D" stroke-width="1.5"/>
-            <!-- Iris -->
-            <ellipse cx="${cx}" cy="92" rx="9" ry="11" fill="#5BA3C9"/>
-            <!-- Pupil -->
-            <ellipse cx="${cx}" cy="93" rx="5.5" ry="7" fill="#1A1A2E"/>
-            <!-- Main shine -->
-            <circle cx="${cx + 5}" cy="87" r="4" fill="white"/>
-            <!-- Small lower shine -->
-            <circle cx="${cx - 2}" cy="97" r="2" fill="white" opacity="0.6"/>
+            <ellipse cx="${cx}" cy="107" rx="16" ry="18" fill="white" stroke="#2D2D2D" stroke-width="1.5"/>
+            <ellipse cx="${cx}" cy="109" rx="10" ry="12" fill="#5BA3C9"/>
+            <ellipse cx="${cx}" cy="110" rx="6" ry="8" fill="#1A1A2E"/>
+            <circle cx="${cx + 5}" cy="103" r="4.5" fill="white"/>
+            <circle cx="${cx - 3}" cy="114" r="2.5" fill="white" opacity="0.6"/>
         </g>`;
     },
 
     _sadEye(cx) {
         return `
         <g class="eye">
-            <!-- Droopy eyebrow -->
-            <path d="M${cx - 12} 82 Q${cx} 78 ${cx + 12} 84" fill="none" stroke="#2D2D2D" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- White -->
-            <ellipse cx="${cx}" cy="93" rx="13" ry="14" fill="white" stroke="#2D2D2D" stroke-width="1.5"/>
-            <!-- Iris -->
-            <ellipse cx="${cx}" cy="95" rx="8" ry="9" fill="#5BA3C9"/>
-            <!-- Pupil -->
-            <ellipse cx="${cx}" cy="96" rx="5" ry="6" fill="#1A1A2E"/>
-            <!-- Shine -->
-            <circle cx="${cx + 4}" cy="91" r="3" fill="white"/>
-            <!-- Tear drop -->
-            <ellipse cx="${cx + 8}" cy="108" rx="3" ry="5" fill="#AEE0F5" opacity="0.8"/>
+            <path d="M${cx - 14} 96 Q${cx} 92 ${cx + 14} 98" fill="none" stroke="#2D2D2D" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="${cx}" cy="109" rx="15" ry="16" fill="white" stroke="#2D2D2D" stroke-width="1.5"/>
+            <ellipse cx="${cx}" cy="111" rx="9" ry="10" fill="#5BA3C9"/>
+            <ellipse cx="${cx}" cy="112" rx="5.5" ry="7" fill="#1A1A2E"/>
+            <circle cx="${cx + 5}" cy="106" r="3.5" fill="white"/>
+            <ellipse cx="${cx + 9}" cy="126" rx="3.5" ry="5.5" fill="#AEE0F5" opacity="0.8"/>
         </g>`;
     },
 
     _surprisedEye(cx) {
         return `
         <g class="eye">
-            <!-- White — round wide open -->
-            <circle cx="${cx}" cy="90" r="16" fill="white" stroke="#2D2D2D" stroke-width="1.5"/>
-            <!-- Iris -->
-            <circle cx="${cx}" cy="91" r="10" fill="#5BA3C9"/>
-            <!-- Pupil — small for surprised look -->
-            <circle cx="${cx}" cy="92" r="6" fill="#1A1A2E"/>
-            <!-- Shine -->
-            <circle cx="${cx + 5}" cy="86" r="4" fill="white"/>
+            <circle cx="${cx}" cy="107" r="18" fill="white" stroke="#2D2D2D" stroke-width="1.5"/>
+            <circle cx="${cx}" cy="108" r="11" fill="#5BA3C9"/>
+            <circle cx="${cx}" cy="109" r="7" fill="#1A1A2E"/>
+            <circle cx="${cx + 6}" cy="102" r="4.5" fill="white"/>
         </g>`;
     },
 
     _happyMouth() {
-        // Filled curved smile — shows teeth/inner
         return `
         <g class="mouth">
-            <path d="M130 118 Q150 140 170 118" fill="#E84580" stroke="#C0345A" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M132 120 Q150 136 168 120" fill="white" opacity="0.4"/>
+            <path d="M128 138 Q150 162 172 138" fill="#E84580" stroke="#C0345A" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M130 140 Q150 158 170 140" fill="white" opacity="0.4"/>
         </g>`;
     },
 
     _sadMouth() {
-        return `<path d="M133 128 Q150 118 167 128" fill="none" stroke="#E84580" stroke-width="3" stroke-linecap="round"/>`;
+        return `<path d="M133 148 Q150 138 167 148" fill="none" stroke="#E84580" stroke-width="3" stroke-linecap="round"/>`;
     },
 
     _surprisedMouth() {
-        return `<ellipse cx="150" cy="124" rx="10" ry="13" fill="#E84580" stroke="#C0345A" stroke-width="1.5"/>`;
+        return `<ellipse cx="150" cy="144" rx="11" ry="14" fill="#E84580" stroke="#C0345A" stroke-width="1.5"/>`;
     },
 
-    // === HAIR STYLES — Toca Boca style: big, bold, voluminous ===
+    // === HAIR STYLES — Toca Boca: big, bold, voluminous (fits bigger head) ===
     _getBackHair(style, hair) {
-        const hi = lighten(hair.fill, 50); // highlight color
+        const hi = lighten(hair.fill, 50);
         const styles = {
             long: `
-                <!-- Long flowing panels -->
-                <path d="M86 58 Q86 20 150 14 Q214 20 214 58 L222 235 Q222 248 208 246
-                         L202 185 Q198 138 150 158 Q102 138 98 185 L92 246 Q78 248 78 235 Z"
+                <path d="M68 72 Q68 28 150 20 Q232 28 232 72 L240 260 Q240 275 225 272
+                         L218 210 Q214 155 150 178 Q86 155 82 210 L75 272 Q60 275 60 260 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
-                <!-- Shine -->
-                <path d="M118 24 Q124 65 115 115" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
+                <path d="M115 30 Q122 75 112 135" fill="none" stroke="${hi}" stroke-width="4.5" stroke-linecap="round" opacity="0.35"/>`,
 
             short: `
-                <path d="M90 56 Q90 22 150 16 Q210 22 210 56 L212 118 Q210 132 200 130
-                         L196 100 Q192 80 150 85 Q108 80 104 100 L100 130 Q90 132 88 118 Z"
+                <path d="M72 72 Q72 28 150 20 Q228 28 228 72 L230 140 Q228 155 218 152
+                         L214 120 Q210 98 150 104 Q90 98 86 120 L82 152 Q72 155 70 140 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
-                <path d="M116 20 Q122 55 114 95" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
+                <path d="M115 28 Q122 65 112 110" fill="none" stroke="${hi}" stroke-width="4.5" stroke-linecap="round" opacity="0.35"/>`,
 
             twintails: `
-                <!-- Top mass -->
-                <path d="M90 56 Q90 22 150 16 Q210 22 210 56 L210 98 Q200 88 150 92 Q100 88 90 98 Z"
+                <path d="M72 72 Q72 28 150 20 Q228 28 228 72 L228 118 Q218 106 150 112 Q82 106 72 118 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
-                <!-- Left pigtail — big and round -->
-                <path d="M84 80 Q60 86 52 148 Q46 205 60 242 Q70 262 84 255
-                         Q98 238 94 172 Q90 118 90 94 Z"
+                <path d="M65 98 Q38 106 28 175 Q22 238 38 278 Q50 300 65 292
+                         Q82 272 78 198 Q74 138 72 112 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
-                <!-- Right pigtail -->
-                <path d="M216 80 Q240 86 248 148 Q254 205 240 242 Q230 262 216 255
-                         Q202 238 206 172 Q210 118 210 94 Z"
+                <path d="M235 98 Q262 106 272 175 Q278 238 262 278 Q250 300 235 292
+                         Q218 272 222 198 Q226 138 228 112 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
-                <!-- Shine on top -->
-                <path d="M118 22 Q124 52 116 85" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
+                <path d="M115 28 Q122 62 112 100" fill="none" stroke="${hi}" stroke-width="4.5" stroke-linecap="round" opacity="0.35"/>`,
 
             curly: `
-                <path d="M82 56 Q82 20 150 14 Q218 20 218 56
-                         Q226 78 222 102 Q232 116 225 130 Q218 142 208 133
-                         Q202 116 196 128 L192 110 Q188 86 150 92 Q112 86 108 110 L104 128
-                         Q98 142 90 133 Q80 142 75 130 Q68 116 78 102 Q74 78 82 56 Z"
+                <path d="M62 72 Q62 24 150 18 Q238 24 238 72
+                         Q248 98 242 124 Q254 140 245 155 Q238 168 226 158
+                         Q218 138 212 152 L208 130 Q204 106 150 112 Q96 106 92 130 L88 152
+                         Q82 168 72 158 Q60 168 52 155 Q44 140 58 124 Q52 98 62 72 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="2"/>
-                <path d="M116 20 Q122 55 114 90" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.35"/>`,
+                <path d="M115 26 Q122 65 112 108" fill="none" stroke="${hi}" stroke-width="4.5" stroke-linecap="round" opacity="0.35"/>`,
         };
         return `<g class="back-hair">${styles[style] || styles.long}</g>`;
     },
@@ -476,47 +458,40 @@ const AssetLibrary = {
         const hi = lighten(hair.fill, 55);
         const bangs = {
             long: `
-                <!-- Main bang shape -->
-                <path d="M91 57 Q91 34 150 28 Q209 34 209 57 L204 78 Q192 70 150 73 Q108 70 96 78 Z"
+                <path d="M72 72 Q72 42 150 34 Q228 42 228 72 L222 96 Q208 86 150 90 Q92 86 78 96 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
-                <!-- Left side piece -->
-                <path d="M91 62 Q80 88 83 122 Q86 136 94 132 Q100 120 97 95 Z"
+                <path d="M72 78 Q58 108 62 148 Q66 164 76 158 Q82 144 78 115 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
-                <!-- Right side piece -->
-                <path d="M209 62 Q220 88 217 122 Q214 136 206 132 Q200 120 203 95 Z"
+                <path d="M228 78 Q242 108 238 148 Q234 164 224 158 Q218 144 222 115 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
-                <path d="M118 33 Q124 56 118 74" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.4"/>`,
+                <path d="M115 40 Q122 68 115 92" fill="none" stroke="${hi}" stroke-width="3.5" stroke-linecap="round" opacity="0.4"/>`,
 
             short: `
-                <path d="M92 56 Q92 32 150 26 Q208 32 208 56 L202 72 Q190 66 150 68 Q110 66 98 72 Z"
+                <path d="M74 72 Q74 40 150 32 Q226 40 226 72 L220 90 Q206 82 150 86 Q94 82 80 90 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
-                <path d="M116 30 Q122 52 116 68" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.4"/>`,
+                <path d="M115 38 Q122 62 115 84" fill="none" stroke="${hi}" stroke-width="3.5" stroke-linecap="round" opacity="0.4"/>`,
 
             twintails: `
-                <!-- Bang base -->
-                <path d="M92 56 Q92 32 150 26 Q208 32 208 56 L202 74 Q190 68 150 71 Q110 68 98 74 Z"
+                <path d="M74 72 Q74 40 150 32 Q226 40 226 72 L220 92 Q206 84 150 88 Q94 84 80 92 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
-                <!-- Left tie circle -->
-                <circle cx="86" cy="74" r="13" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
-                <!-- Right tie circle -->
-                <circle cx="214" cy="74" r="13" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
-                <path d="M116 30 Q122 52 116 68" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.4"/>`,
+                <circle cx="68" cy="92" r="14" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
+                <circle cx="232" cy="92" r="14" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
+                <path d="M115 38 Q122 62 115 84" fill="none" stroke="${hi}" stroke-width="3.5" stroke-linecap="round" opacity="0.4"/>`,
 
             curly: `
-                <path d="M90 56 Q88 30 150 24 Q212 30 210 56 Q213 65 208 74
-                         Q198 68 150 70 Q102 68 92 74 Q87 65 90 56 Z"
+                <path d="M72 72 Q68 38 150 30 Q232 38 228 72 Q232 82 226 92
+                         Q214 84 150 88 Q86 84 74 92 Q68 82 72 72 Z"
                       fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1.5"/>
-                <!-- Curly bumps on fringe -->
-                <circle cx="100" cy="60" r="8" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
-                <circle cx="117" cy="54" r="6" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
-                <circle cx="200" cy="60" r="8" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
-                <circle cx="183" cy="54" r="6" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
-                <path d="M118 30 Q124 52 118 68" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity="0.4"/>`,
+                <circle cx="82" cy="76" r="9" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <circle cx="100" cy="68" r="7" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <circle cx="218" cy="76" r="9" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <circle cx="200" cy="68" r="7" fill="${hair.fill}" stroke="${hair.stroke}" stroke-width="1"/>
+                <path d="M115 36 Q122 62 115 84" fill="none" stroke="${hi}" stroke-width="3.5" stroke-linecap="round" opacity="0.4"/>`,
         };
         return `<g class="front-hair">${bangs[style] || bangs.long}</g>`;
     },
 
-    // === CLOTHING ITEMS ===
+    // === CLOTHING ITEMS — coordinates match Toca Boca body ===
     clothingItems: {
         tops: [
             {
@@ -526,13 +501,13 @@ const AssetLibrary = {
                 color: '#FF6B9D',
                 svg: (color = '#FF6B9D') => `
                 <g class="clothing tops" data-item="tshirt-basic">
-                    <path d="M105 172 Q105 168 115 167 L185 167 Q195 168 195 172 L198 260 Q198 265 193 265 L107 265 Q102 265 102 260 Z" 
+                    <path d="M100 205 Q100 198 112 196 L188 196 Q200 198 200 205 L204 298 Q204 305 196 305 L104 305 Q96 305 96 298 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <path d="M105 172 Q85 175 78 200 L92 205 Q98 185 105 180 Z" 
+                    <path d="M100 205 Q82 208 76 232 L90 236 Q96 218 100 212 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <path d="M195 172 Q215 175 222 200 L208 205 Q202 185 195 180 Z" 
+                    <path d="M200 205 Q218 208 224 232 L210 236 Q204 218 200 212 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <path d="M130 170 Q150 175 170 170" fill="none" stroke="${darken(color)}" stroke-width="1" opacity="0.4"/>
+                    <path d="M130 200 Q150 205 170 200" fill="none" stroke="${darken(color)}" stroke-width="1" opacity="0.4"/>
                 </g>`
             },
             {
@@ -542,17 +517,17 @@ const AssetLibrary = {
                 color: '#9333EA',
                 svg: (color = '#9333EA') => `
                 <g class="clothing tops" data-item="hoodie">
-                    <path d="M100 170 L200 170 L205 270 Q205 278 197 278 L103 278 Q95 278 95 270 Z" 
+                    <path d="M95 202 L205 202 L210 305 Q210 312 200 312 L100 312 Q90 312 90 305 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <path d="M100 170 Q78 174 70 205 Q68 215 75 218 L95 212 Q100 190 102 178 Z" 
+                    <path d="M95 202 Q75 206 68 235 Q66 245 72 248 L92 242 Q96 222 98 210 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <path d="M200 170 Q222 174 230 205 Q232 215 225 218 L205 212 Q200 190 198 178 Z" 
+                    <path d="M205 202 Q225 206 232 235 Q234 245 228 248 L208 242 Q204 222 202 210 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
                     <!-- Hood -->
-                    <path d="M115 170 Q115 152 150 148 Q185 152 185 170" 
+                    <path d="M118 202 Q118 182 150 178 Q182 182 182 202" 
                           fill="${lighten(color)}" stroke="${darken(color)}" stroke-width="1.5"/>
                     <!-- Pocket -->
-                    <rect x="125" y="235" width="50" height="25" rx="5" fill="${darken(color)}" opacity="0.2" stroke="${darken(color)}" stroke-width="1"/>
+                    <rect x="125" y="268" width="50" height="25" rx="5" fill="${darken(color)}" opacity="0.2" stroke="${darken(color)}" stroke-width="1"/>
                 </g>`
             },
             {
@@ -562,9 +537,9 @@ const AssetLibrary = {
                 color: '#60A5FA',
                 svg: (color = '#60A5FA') => `
                 <g class="clothing tops" data-item="tank-top">
-                    <path d="M115 170 L185 170 L190 258 Q190 263 185 263 L115 263 Q110 263 110 258 Z" 
+                    <path d="M115 202 L185 202 L190 295 Q190 300 185 300 L115 300 Q110 300 110 295 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <path d="M130 170 Q150 175 170 170" fill="none" stroke="${darken(color)}" stroke-width="1" opacity="0.4"/>
+                    <path d="M132 202 Q150 207 168 202" fill="none" stroke="${darken(color)}" stroke-width="1" opacity="0.4"/>
                 </g>`
             },
             {
@@ -574,18 +549,18 @@ const AssetLibrary = {
                 color: '#FDE047',
                 svg: (color = '#FDE047') => `
                 <g class="clothing tops" data-item="blouse">
-                    <path d="M108 170 L192 170 L196 262 Q196 268 190 268 L110 268 Q104 268 104 262 Z" 
+                    <path d="M102 202 L198 202 L202 298 Q202 305 195 305 L105 305 Q98 305 98 298 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <path d="M108 170 Q88 174 80 200 L94 204 Q100 184 108 178 Z" 
+                    <path d="M102 202 Q84 206 78 230 L92 234 Q98 216 102 210 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <path d="M192 170 Q212 174 220 200 L206 204 Q200 184 192 178 Z" 
+                    <path d="M198 202 Q216 206 222 230 L208 234 Q202 216 198 210 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
                     <!-- Collar -->
-                    <path d="M130 170 L150 185 L170 170" fill="none" stroke="${darken(color)}" stroke-width="2"/>
+                    <path d="M132 202 L150 218 L168 202" fill="none" stroke="${darken(color)}" stroke-width="2"/>
                     <!-- Buttons -->
-                    <circle cx="150" cy="200" r="3" fill="${darken(color)}" opacity="0.4"/>
-                    <circle cx="150" cy="220" r="3" fill="${darken(color)}" opacity="0.4"/>
-                    <circle cx="150" cy="240" r="3" fill="${darken(color)}" opacity="0.4"/>
+                    <circle cx="150" cy="232" r="3" fill="${darken(color)}" opacity="0.4"/>
+                    <circle cx="150" cy="252" r="3" fill="${darken(color)}" opacity="0.4"/>
+                    <circle cx="150" cy="272" r="3" fill="${darken(color)}" opacity="0.4"/>
                 </g>`
             },
         ],
@@ -597,9 +572,9 @@ const AssetLibrary = {
                 color: '#3B82F6',
                 svg: (color = '#3B82F6') => `
                 <g class="clothing bottoms" data-item="jeans">
-                    <path d="M108 280 L192 280 L195 295 L180 295 L178 430 Q178 438 172 438 L155 438 Q152 438 152 430 L150 350 L148 430 Q148 438 145 438 L128 438 Q122 438 122 430 L120 295 L105 295 Z" 
+                    <path d="M102 305 L198 305 L200 318 L182 318 L180 390 Q180 396 174 396 L158 396 Q155 396 155 390 L150 348 L145 390 Q145 396 142 396 L126 396 Q120 396 120 390 L118 318 L100 318 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <path d="M150 295 L150 350" stroke="${darken(color)}" stroke-width="1.5" opacity="0.4"/>
+                    <path d="M150 318 L150 348" stroke="${darken(color)}" stroke-width="1.5" opacity="0.4"/>
                 </g>`
             },
             {
@@ -609,11 +584,11 @@ const AssetLibrary = {
                 color: '#FB7185',
                 svg: (color = '#FB7185') => `
                 <g class="clothing bottoms" data-item="skirt">
-                    <path d="M105 280 L195 280 L205 370 Q205 378 195 378 L105 378 Q95 378 95 370 Z" 
+                    <path d="M98 305 L202 305 L212 378 Q212 385 202 385 L98 385 Q88 385 88 378 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <path d="M120 280 L115 375" stroke="${darken(color)}" stroke-width="1" opacity="0.2"/>
-                    <path d="M150 280 L150 376" stroke="${darken(color)}" stroke-width="1" opacity="0.2"/>
-                    <path d="M180 280 L185 375" stroke="${darken(color)}" stroke-width="1" opacity="0.2"/>
+                    <path d="M118 305 L113 383" stroke="${darken(color)}" stroke-width="1" opacity="0.2"/>
+                    <path d="M150 305 L150 384" stroke="${darken(color)}" stroke-width="1" opacity="0.2"/>
+                    <path d="M182 305 L187 383" stroke="${darken(color)}" stroke-width="1" opacity="0.2"/>
                 </g>`
             },
             {
@@ -623,7 +598,7 @@ const AssetLibrary = {
                 color: '#FB923C',
                 svg: (color = '#FB923C') => `
                 <g class="clothing bottoms" data-item="shorts">
-                    <path d="M108 280 L192 280 L195 295 L182 295 L178 355 Q178 360 172 360 L155 360 Q152 360 152 355 L150 330 L148 355 Q148 360 145 360 L128 360 Q122 360 122 355 L120 295 L105 295 Z" 
+                    <path d="M102 305 L198 305 L200 318 L184 318 L180 360 Q180 365 174 365 L158 365 Q155 365 155 360 L150 340 L145 360 Q145 365 142 365 L126 365 Q120 365 120 360 L118 318 L100 318 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
                 </g>`
             },
@@ -634,7 +609,7 @@ const AssetLibrary = {
                 color: '#1F1235',
                 svg: (color = '#1F1235') => `
                 <g class="clothing bottoms" data-item="leggings">
-                    <path d="M108 280 L192 280 L195 295 L180 295 L178 438 Q178 443 172 443 L158 443 Q155 443 155 438 L150 340 L145 438 Q145 443 142 443 L128 443 Q122 443 122 438 L120 295 L105 295 Z" 
+                    <path d="M102 305 L198 305 L200 318 L182 318 L180 392 Q180 398 174 398 L160 398 Q157 398 157 392 L150 348 L143 392 Q143 398 140 398 L126 398 Q120 398 120 392 L118 318 L100 318 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2" opacity="0.85"/>
                 </g>`
             },
@@ -647,13 +622,13 @@ const AssetLibrary = {
                 color: '#FDE047',
                 svg: (color = '#FDE047') => `
                 <g class="clothing dresses" data-item="sundress">
-                    <path d="M118 170 L182 170 L210 380 Q210 388 200 388 L100 388 Q90 388 90 380 Z" 
+                    <path d="M118 202 L182 202 L215 385 Q215 392 205 392 L95 392 Q85 392 85 385 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
                     <!-- Straps -->
-                    <line x1="128" y1="170" x2="135" y2="155" stroke="${darken(color)}" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="172" y1="170" x2="165" y2="155" stroke="${darken(color)}" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="130" y1="202" x2="136" y2="186" stroke="${darken(color)}" stroke-width="3.5" stroke-linecap="round"/>
+                    <line x1="170" y1="202" x2="164" y2="186" stroke="${darken(color)}" stroke-width="3.5" stroke-linecap="round"/>
                     <!-- Waist -->
-                    <path d="M112 240 Q150 248 188 240" fill="none" stroke="${darken(color)}" stroke-width="1.5" opacity="0.4"/>
+                    <path d="M108 270 Q150 280 192 270" fill="none" stroke="${darken(color)}" stroke-width="1.5" opacity="0.4"/>
                 </g>`
             },
             {
@@ -663,16 +638,16 @@ const AssetLibrary = {
                 color: '#C084FC',
                 svg: (color = '#C084FC') => `
                 <g class="clothing dresses" data-item="party-dress">
-                    <path d="M108 170 L192 170 L195 240 L220 385 Q222 392 214 392 L86 392 Q78 392 80 385 L105 240 Z" 
+                    <path d="M102 202 L198 202 L200 270 L225 390 Q228 398 220 398 L80 398 Q72 398 75 390 L100 270 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
                     <!-- Sleeves -->
-                    <path d="M108 170 Q90 174 84 195 L98 198 Q102 182 108 176 Z" 
+                    <path d="M102 202 Q86 206 80 225 L95 228 Q100 214 102 208 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <path d="M192 170 Q210 174 216 195 L202 198 Q198 182 192 176 Z" 
+                    <path d="M198 202 Q214 206 220 225 L205 228 Q200 214 198 208 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
                     <!-- Waist bow -->
-                    <ellipse cx="150" cy="240" rx="15" ry="8" fill="${lighten(color)}" stroke="${darken(color)}" stroke-width="1"/>
-                    <circle cx="150" cy="240" r="4" fill="${darken(color)}" opacity="0.3"/>
+                    <ellipse cx="150" cy="270" rx="16" ry="9" fill="${lighten(color)}" stroke="${darken(color)}" stroke-width="1"/>
+                    <circle cx="150" cy="270" r="4.5" fill="${darken(color)}" opacity="0.3"/>
                 </g>`
             },
         ],
@@ -684,12 +659,12 @@ const AssetLibrary = {
                 color: '#FFFFFF',
                 svg: (color = '#FFFFFF') => `
                 <g class="clothing shoes" data-item="sneakers">
-                    <ellipse cx="115" cy="445" rx="22" ry="12" fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <ellipse cx="185" cy="445" rx="22" ry="12" fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <path d="M98 445 Q98 438 115 435 Q132 438 132 445" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <path d="M168 445 Q168 438 185 435 Q202 438 202 445" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <line x1="109" y1="438" x2="121" y2="438" stroke="${darken(color)}" stroke-width="1" opacity="0.4"/>
-                    <line x1="179" y1="438" x2="191" y2="438" stroke="${darken(color)}" stroke-width="1" opacity="0.4"/>
+                    <ellipse cx="120" cy="398" rx="25" ry="13" fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
+                    <ellipse cx="180" cy="398" rx="25" ry="13" fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
+                    <path d="M100 398 Q100 390 120 387 Q140 390 140 398" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
+                    <path d="M160 398 Q160 390 180 387 Q200 390 200 398" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
+                    <line x1="114" y1="390" x2="126" y2="390" stroke="${darken(color)}" stroke-width="1" opacity="0.4"/>
+                    <line x1="174" y1="390" x2="186" y2="390" stroke="${darken(color)}" stroke-width="1" opacity="0.4"/>
                 </g>`
             },
             {
@@ -699,12 +674,12 @@ const AssetLibrary = {
                 color: '#8B4513',
                 svg: (color = '#8B4513') => `
                 <g class="clothing shoes" data-item="boots">
-                    <path d="M100 410 L130 410 L132 445 Q132 452 125 452 L95 452 Q88 452 90 445 Z" 
+                    <path d="M100 375 L140 375 L142 400 Q142 408 134 408 L94 408 Q86 408 88 400 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <path d="M170 410 L200 410 L202 445 Q202 452 195 452 L165 452 Q158 452 160 445 Z" 
+                    <path d="M160 375 L200 375 L202 400 Q202 408 194 408 L154 408 Q146 408 148 400 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="2"/>
-                    <line x1="100" y1="418" x2="130" y2="418" stroke="${darken(color)}" stroke-width="1.5" opacity="0.4"/>
-                    <line x1="170" y1="418" x2="200" y2="418" stroke="${darken(color)}" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="100" y1="383" x2="140" y2="383" stroke="${darken(color)}" stroke-width="1.5" opacity="0.4"/>
+                    <line x1="160" y1="383" x2="200" y2="383" stroke="${darken(color)}" stroke-width="1.5" opacity="0.4"/>
                 </g>`
             },
             {
@@ -714,10 +689,10 @@ const AssetLibrary = {
                 color: '#FB923C',
                 svg: (color = '#FB923C') => `
                 <g class="clothing shoes" data-item="sandals">
-                    <ellipse cx="115" cy="448" rx="20" ry="8" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <ellipse cx="185" cy="448" rx="20" ry="8" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <path d="M105 448 Q115 440 125 448" fill="none" stroke="${darken(color)}" stroke-width="2"/>
-                    <path d="M175 448 Q185 440 195 448" fill="none" stroke="${darken(color)}" stroke-width="2"/>
+                    <ellipse cx="120" cy="402" rx="22" ry="10" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
+                    <ellipse cx="180" cy="402" rx="22" ry="10" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
+                    <path d="M108 402 Q120 393 132 402" fill="none" stroke="${darken(color)}" stroke-width="2.5"/>
+                    <path d="M168 402 Q180 393 192 402" fill="none" stroke="${darken(color)}" stroke-width="2.5"/>
                 </g>`
             },
         ],
@@ -729,9 +704,9 @@ const AssetLibrary = {
                 color: '#FF6B9D',
                 svg: (color = '#FF6B9D') => `
                 <g class="clothing accessories" data-item="bow">
-                    <path d="M125 32 Q135 25 142 35 Q138 42 125 38 Z" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <path d="M175 32 Q165 25 158 35 Q162 42 175 38 Z" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <circle cx="150" cy="35" r="5" fill="${darken(color)}"/>
+                    <path d="M120 42 Q132 34 140 46 Q135 54 120 48 Z" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
+                    <path d="M180 42 Q168 34 160 46 Q165 54 180 48 Z" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
+                    <circle cx="150" cy="46" r="6" fill="${darken(color)}"/>
                 </g>`
             },
             {
@@ -741,12 +716,12 @@ const AssetLibrary = {
                 color: '#FDE047',
                 svg: (color = '#FDE047') => `
                 <g class="clothing accessories" data-item="crown">
-                    <path d="M120 38 L125 15 L135 28 L150 8 L165 28 L175 15 L180 38 Z" 
+                    <path d="M112 48 L118 22 L130 36 L150 14 L170 36 L182 22 L188 48 Z" 
                           fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <rect x="120" y="35" width="60" height="8" rx="2" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
-                    <circle cx="150" cy="15" r="3" fill="#E74C3C"/>
-                    <circle cx="135" cy="25" r="2" fill="#3498DB"/>
-                    <circle cx="165" cy="25" r="2" fill="#2ECC71"/>
+                    <rect x="112" y="44" width="76" height="10" rx="3" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
+                    <circle cx="150" cy="22" r="3.5" fill="#E74C3C"/>
+                    <circle cx="133" cy="32" r="2.5" fill="#3498DB"/>
+                    <circle cx="168" cy="32" r="2.5" fill="#2ECC71"/>
                 </g>`
             },
             {
@@ -756,11 +731,11 @@ const AssetLibrary = {
                 color: '#1F1235',
                 svg: (color = '#1F1235') => `
                 <g class="clothing accessories" data-item="glasses">
-                    <circle cx="125" cy="90" r="16" fill="none" stroke="${color}" stroke-width="2.5"/>
-                    <circle cx="175" cy="90" r="16" fill="none" stroke="${color}" stroke-width="2.5"/>
-                    <path d="M141 90 Q150 95 159 90" fill="none" stroke="${color}" stroke-width="2"/>
-                    <line x1="109" y1="90" x2="95" y2="88" stroke="${color}" stroke-width="2"/>
-                    <line x1="191" y1="90" x2="205" y2="88" stroke="${color}" stroke-width="2"/>
+                    <circle cx="125" cy="107" r="18" fill="none" stroke="${color}" stroke-width="2.5"/>
+                    <circle cx="175" cy="107" r="18" fill="none" stroke="${color}" stroke-width="2.5"/>
+                    <path d="M143 107 Q150 112 157 107" fill="none" stroke="${color}" stroke-width="2"/>
+                    <line x1="107" y1="107" x2="90" y2="104" stroke="${color}" stroke-width="2"/>
+                    <line x1="193" y1="107" x2="210" y2="104" stroke="${color}" stroke-width="2"/>
                 </g>`
             },
             {
@@ -770,8 +745,8 @@ const AssetLibrary = {
                 color: '#FDE047',
                 svg: (color = '#FDE047') => `
                 <g class="clothing accessories" data-item="necklace">
-                    <path d="M125 160 Q150 180 175 160" fill="none" stroke="${color}" stroke-width="2"/>
-                    <circle cx="150" cy="178" r="6" fill="${color}" stroke="${darken(color)}" stroke-width="1"/>
+                    <path d="M120 190 Q150 212 180 190" fill="none" stroke="${color}" stroke-width="2.5"/>
+                    <circle cx="150" cy="210" r="7" fill="${color}" stroke="${darken(color)}" stroke-width="1.5"/>
                 </g>`
             },
         ],
@@ -783,14 +758,14 @@ const AssetLibrary = {
                 color: '#FF69B4',
                 svg: (color = '#FF69B4') => `
                 <g class="clothing hair" data-item="hair-flowers">
-                    <circle cx="120" cy="38" r="7" fill="${color}" stroke="${darken(color)}" stroke-width="1"/>
-                    <circle cx="135" cy="32" r="6" fill="#FDE047" stroke="#D4AC0D" stroke-width="1"/>
-                    <circle cx="150" cy="30" r="7" fill="${color}" stroke="${darken(color)}" stroke-width="1"/>
-                    <circle cx="165" cy="32" r="6" fill="#AF7AC5" stroke="#8E44AD" stroke-width="1"/>
-                    <circle cx="180" cy="38" r="7" fill="${color}" stroke="${darken(color)}" stroke-width="1"/>
-                    <circle cx="120" cy="38" r="2" fill="#FDE047"/>
-                    <circle cx="150" cy="30" r="2" fill="#FDE047"/>
-                    <circle cx="180" cy="38" r="2" fill="#FDE047"/>
+                    <circle cx="110" cy="48" r="8" fill="${color}" stroke="${darken(color)}" stroke-width="1"/>
+                    <circle cx="126" cy="40" r="7" fill="#FDE047" stroke="#D4AC0D" stroke-width="1"/>
+                    <circle cx="150" cy="36" r="8" fill="${color}" stroke="${darken(color)}" stroke-width="1"/>
+                    <circle cx="174" cy="40" r="7" fill="#AF7AC5" stroke="#8E44AD" stroke-width="1"/>
+                    <circle cx="190" cy="48" r="8" fill="${color}" stroke="${darken(color)}" stroke-width="1"/>
+                    <circle cx="110" cy="48" r="2.5" fill="#FDE047"/>
+                    <circle cx="150" cy="36" r="2.5" fill="#FDE047"/>
+                    <circle cx="190" cy="48" r="2.5" fill="#FDE047"/>
                 </g>`
             },
             {
@@ -800,8 +775,8 @@ const AssetLibrary = {
                 color: '#60A5FA',
                 svg: (color = '#60A5FA') => `
                 <g class="clothing hair" data-item="headband">
-                    <path d="M95 55 Q95 40 150 35 Q205 40 205 55" 
-                          fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M78 70 Q78 48 150 40 Q222 48 222 70" 
+                          fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"/>
                 </g>`
             },
         ],
@@ -873,12 +848,12 @@ const AssetLibrary = {
         const svg = item.svg(item.color);
         // Wrap in a viewBox that shows just the item area
         const viewBoxes = {
-            tops: '70 150 160 120',
-            bottoms: '90 270 120 180',
-            dresses: '80 155 140 245',
-            shoes: '85 400 130 60',
-            accessories: '85 0 130 200',
-            hair: '85 20 130 50',
+            tops: '70 190 160 130',
+            bottoms: '85 295 130 110',
+            dresses: '70 190 160 218',
+            shoes: '80 375 140 45',
+            accessories: '80 0 140 220',
+            hair: '80 25 140 58',
         };
         const vb = viewBoxes[item.category] || '0 0 300 500';
         return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${svg}</svg>`;
